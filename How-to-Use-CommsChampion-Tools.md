@@ -46,3 +46,5 @@ The top left area is used to display all the messages that have been sent or rec
 The bottom left area is used to create and send messages of the protocol. The <img src="https://github.com/arobenko/comms_champion/blob/master/comms_champion/app/cc_view/src/image/add.png" width=20> button can be used to create and configure new single message. The <img src="https://github.com/arobenko/comms_champion/blob/master/comms_champion/app/cc_view/src/image/add_raw.png" width=20> button can be used to create new message(s) out of raw data dump.
 
 ![image: messages all](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/messages_send.png)
+
+When <img src="https://github.com/arobenko/comms_champion/blob/master/comms_champion/app/cc_view/src/image/add.png" width=20> is clicked, new dialog pops up where the selected protocol message can be chosen and values configured.
