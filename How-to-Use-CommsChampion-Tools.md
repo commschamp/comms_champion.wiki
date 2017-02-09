@@ -29,7 +29,7 @@ Once selected, it becomes possible to configure the plugin if needed.
 
 ![image: selected plugins](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/plugins_config.png)
 
-The save/load of the plugins with their configuration is also available.
+The save/load of the plugins with their configuration is also available. It is recommended to save the new configurations into **config** subfolder of the **CommsChampion** installation path.
 
 ![image: selected plugins](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/plugins_save_load.png)
 
@@ -83,3 +83,7 @@ When any of the messages is newly added or selected, its info is displayed at th
 
 ![image: msg info ](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/selected_msg_info.png)
 
+## Starting CC_VIEW Application
+The **bin** subdirectory contains installed scripts **cc_view.sh** for Linux and **cc_view.bat** for Windows. The scripts set environment variables to appropriate values and start **cc_view(.exe)** executable. The scripts as well as binary itself may receive several command line parameters. Use **-h** option for help. 
+
+When the **cc_view** application is started without any additional parameters, it looks for **default.cfg** file in the **config** subfolder. If such exists, the plugins configuration from this files are loaded. In other words, in order to force loading custom plugins configuration file upon startup by default, save it as **default.cfg** in the **config** subdirectory.
