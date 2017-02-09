@@ -24,3 +24,21 @@ When clicked the plugin selection dialog pops up. The left side contains availab
 When plugin is selected it appears at the top right area.
 
 ![image: selected plugins](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/plugins_selected.png)
+
+Once selected, it becomes possible to configure the plugin if needed. 
+
+![image: selected plugins](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/plugins_config.png)
+
+The save/load of the plugins with their configuration is also available.
+
+![image: selected plugins](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/plugins_save_load.png)
+
+When both necessary "socket" and "protocol" are selected, the "Apply" button at the bottom right becomes available. When clicked the selected plugins will be applied and rest of the buttons become available.
+
+![image: selected plugins](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/plugins_applied.png)
+
+Depending on the socket type, the connection to the server / device may be required. It is performed by clicking to the ![image: connect](https://github.com/arobenko/comms_champion/blob/master/comms_champion/app/cc_view/src/image/connect.png) button at the top left corner.
+
+The top left area is used to display all the messages that have been sent or received. The <img src="https://github.com/arobenko/comms_champion/blob/master/comms_champion/app/cc_view/src/image/start.png" width=32> button allows reception of the incoming messages. The "toggle" buttons to the right (<img src="https://github.com/arobenko/comms_champion/blob/master/comms_champion/app/cc_view/src/image/error_log.png" width=32><img src="https://github.com/arobenko/comms_champion/blob/master/comms_champion/app/cc_view/src/image/msg_recv.png" width=32><img src="https://github.com/arobenko/comms_champion/blob/master/comms_champion/app/cc_view/src/image/msg_send.png" width=32>) allow control of what kind of messages to display. They allow to enable / disable display of received and sent messages as well as display of detected garbage input.
+
+![image: messages all](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/messages_all.png)
