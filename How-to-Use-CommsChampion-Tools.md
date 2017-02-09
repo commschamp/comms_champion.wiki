@@ -81,7 +81,11 @@ The application will parse the data and try to create proper messages out of it.
 
 When any of the messages is newly added or selected, its info is displayed at the right half of the application window.
 
-![image: msg info ](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/selected_msg_info.png)
+![image: msg info](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/selected_msg_info.png)
+
+The created messages can be saved into the files and loaded later when needed.
+
+![image: msg save/load](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/messages_save_load.png)
 
 ## Starting CC_VIEW Application
 The **bin** subdirectory contains installed scripts **cc_view.sh** for Linux and **cc_view.bat** for Windows. The scripts set environment variables to appropriate values and start **cc_view(.exe)** executable. The scripts as well as binary itself may receive several command line parameters. Use **-h** option for help. 
