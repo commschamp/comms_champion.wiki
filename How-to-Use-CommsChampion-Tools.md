@@ -8,16 +8,19 @@ the raw data received by the I/O socket and the data delivered to the analysed c
 
 ![image: mqttsn plugins](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/mqttsn.png)
 
-The filters may modify the incoming data prior to reporting the result to
-the following filter or protocol itself, or drop the data altogether when
-its irrelevant to the other filters or protocol itself. The filters are also
-allowed to generate data regardless of any protocol activity.
+The filters may modify the incoming data prior to reporting the result to the following filter or protocol itself, or drop the data altogether when its irrelevant to the other filters or protocol itself. The filters are also allowed to generate data regardless of any protocol activity.
 
 The "mqttsn filter" plugin from the example above is responsible to manage the whole underlying **MQTT-SN** protocol communication while forwarding only received "protocol" relevant data. When the "protocol" plugin generates data to be sent, the "mqttsn filter" wraps it in its internal **PUBLISH** message and forwards the result to the socket to be delivered over the I/O link.
 
 # CC_VIEW
 The main application of the provided [CommsChampion Tools](https://github.com/arobenko/comms_champion#commschampion-tools) is called cc_view. It is a GUI application, which allows visual analysis of the exchanged messages. When the application is started, the only available button is in the top left corner. It must be used to select plugins to load:
 
-![image: select plugins](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/plugins_select.png)
+![image: select plugins](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/select_plugins.png)
 
-When clicked the plugin selection dialog pops up. The left side contains available plugins. They are split by their types: "sockets" are at the top, "protocols" are at the bottom and filters are in the middle. Selection of the plugin is performed via double-click on it.
+When clicked the plugin selection dialog pops up. The left side contains available plugins. They are split by their types: "sockets" are at the top, "protocols" are at the bottom and "filters" are in the middle. Selection of the plugin is performed via double-click on it.
+
+![image: available plugins](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/plugins_available.png)
+
+When plugin is selected it appears at the top right area.
+
+![image: selected plugins](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/plugins_selected.png)
