@@ -13,7 +13,7 @@ The filters may modify the incoming data prior to reporting the result to the fo
 The "mqttsn filter" plugin from the example above is responsible to manage the whole underlying **MQTT-SN** protocol communication while forwarding only received "protocol" relevant data. When the "protocol" plugin generates data to be sent, the "mqttsn filter" wraps it in its internal **PUBLISH** message and forwards the result to the socket to be delivered over the I/O link.
 
 # CC_VIEW
-The main application of the provided [CommsChampion Tools](https://github.com/arobenko/comms_champion#commschampion-tools) is called cc_view. It is a GUI application, which allows visual analysis of the exchanged messages. When the application is started, the only available button is in the top left corner. It must be used to select plugins to load:
+The main application of the provided [CommsChampion Tools](https://github.com/arobenko/comms_champion#commschampion-tools) is called **cc_view**. It is a GUI application, which allows visual analysis of the exchanged messages. When the application is started, the only available button is in the top left corner. It must be used to select plugins to load:
 
 ![image: select plugins](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/select_plugins.png)
 
@@ -87,3 +87,9 @@ When any of the messages is newly added or selected, its info is displayed at th
 The **bin** subdirectory contains installed scripts **cc_view.sh** for Linux and **cc_view.bat** for Windows. The scripts set environment variables to appropriate values and start **cc_view(.exe)** executable. The scripts as well as binary itself may receive several command line parameters. Use **-h** option for help. 
 
 When the **cc_view** application is started without any additional parameters, it looks for **default.cfg** file in the **config** subfolder. If such exists, the plugins configuration from this files are loaded. In other words, in order to force loading custom plugins configuration file upon startup by default, save it as **default.cfg** in the **config** subdirectory.
+
+## Visualising Protocols
+As was mentioned earlier, both "socket" and "protocol" plugins must be selected for the **cc_view** tool to work properly. However, quite often there is only a need to visualise the message out of the available raw data. In this case, no connection to the real device is needed. The [CommsChampion Tools](https://github.com/arobenko/comms_champion#commschampion-tools) provide two dummy sockets. One is "NULL Socket", which drops all the sent messages and does not produce any input. Another one is "Echo Socket", which immediately reports sent data as received one. It can be useful when developing new communication protocol and making sure both "read" and "write" functionalities of the messages are properly implemented.
+
+# CC_DUMP
+The [CommsChampion Tools](https://github.com/arobenko/comms_champion#commschampion-tools) provide another application, called **cc_dump**. It can be used to send the messages out of configuration files created by **cc_view** and record all the incoming messages into a file, which can be opened later with **cc_view** for visual analysis.
