@@ -71,4 +71,15 @@ The first number is the initial delay in **milliseconds**, second number is a pe
 
 The displayed messages in the top left area, which shows the traffic of the incoming / outgoing messages, are prefixed with the **timestamp** information.
 
-![image: repeat info ](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/msg_timestamp_info.png)
+![image: repeat info](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/msg_timestamp_info.png)
+
+When <img src="https://github.com/arobenko/comms_champion/blob/master/comms_champion/app/cc_view/src/image/add_raw.png" width=20> is clicked, new dialog pops up where it is possible to provide dump of raw data. 
+
+![image: rad data dialog](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/raw_data_dialog.png)
+
+The application will parse the data and try to create proper messages out of it. It can be useful when copy-pasting traffic dump from some debug terminal.
+
+When any of the messages is newly added or selected, its info is displayed at the right half of the application window.
+
+![image: msg info ](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/selected_msg_info.png)
+
