@@ -48,3 +48,27 @@ The bottom left area is used to create and send messages of the protocol. The <i
 ![image: messages all](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/messages_send.png)
 
 When <img src="https://github.com/arobenko/comms_champion/blob/master/comms_champion/app/cc_view/src/image/add.png" width=20> is clicked, new dialog pops up where the selected protocol message can be chosen and values configured.
+
+![image: edit message](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/message_edit.png)
+
+The bottom right area allows selection of the wrapping "transport" information to be displayed above
+
+![image: transport info](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/message_transport.png)
+
+or raw bytes of the serialised message:
+
+![image: raw byes](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/message_raw.png)
+
+The top left area allows to configure multiple sends of the same message. The "Initial delay" specifies the delay from the first sent of the previous message in the "send" list.
+
+![image: repeat config](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/message_edit_repeat.png)
+
+Once added, the newly created message is prefixed with configured delay and repetition information.
+
+![image: repeat info ](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/msg_repeat_info.png)
+
+The first number is the initial delay in **milliseconds**, second number is a period between sends also in **milliseconds**, and the third number is amount of times the message is going to be sent (0 means infinite).
+
+The displayed messages in the top left area, which shows the traffic of the incoming / outgoing messages, are prefixed with the **timestamp** information.
+
+![image: repeat info ](https://dl.dropboxusercontent.com/u/46999418/comms_champion/wiki/msg_timestamp_info.png)
