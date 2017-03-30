@@ -57,7 +57,7 @@ The bottom right area allows selection of the wrapping "transport" information t
 
 or raw bytes of the serialised message:
 
-![image: raw byes](hhttps://github.com/arobenko/archive/raw/master/comms_champion/wiki/message_raw.png)
+![image: raw byes](https://github.com/arobenko/archive/raw/master/comms_champion/wiki/message_raw.png)
 
 The top left area allows to configure multiple sends of the same message. The "Initial delay" specifies the delay from the first sent of the previous message in the "send" list.
 
