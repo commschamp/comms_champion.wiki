@@ -22,7 +22,7 @@ If the **CommsChampionConfig.cmake** configuration file has been successfully fo
 - **CC_PLUGIN_DIR** - Expected directory containing plugins searched by the [CommsChampion Tools](https://github.com/arobenko/comms_champion#commschampion-tools). New plugins can be installed here.
 - **CC_CMAKE_DIR** - Directory containing various CMake scripts installed by [comms_champion](https://github.com/arobenko/comms_champion) project.
 
-Since version v0.29 it is possible to use the following cmake **targets**:
+Since version v1.0 it is possible to use the following cmake **targets**:
 - **cc::comms** - Target for headers only 
 [COMMS library](https://github.com/arobenko/comms_champion#comms-library). 
 Linking to this target will set the include paths as well as force some
