@@ -29,7 +29,7 @@ Once selected, it becomes possible to configure the plugin if needed.
 
 ![image: selected plugins](https://github.com/arobenko/archive/raw/master/comms_champion/wiki/plugins_config.png)
 
-The save/load of the plugins with their configuration is also available. It is recommended to save the new configurations into **config** subfolder of the **CommsChampion** installation path.
+The save/load of the plugins with their configuration is also available. It is recommended to save the new configurations into **etc/CommsChampion** subfolder of the **CommsChampion** installation path.
 
 ![image: selected plugins](https://github.com/arobenko/archive/raw/master/comms_champion/wiki/plugins_save_load.png)
 
@@ -90,7 +90,13 @@ The created messages can be saved into the files and loaded later when needed.
 ## Starting CC_VIEW Application
 The **bin** subdirectory contains installed scripts **cc_view.sh** for Linux and **cc_view.bat** for Windows. The scripts set environment variables to appropriate values and start **cc_view(.exe)** executable. The scripts as well as binary itself may receive several command line parameters. Use **-h** option for help. 
 
-When the **cc_view** application is started without any additional parameters, it looks for **default.cfg** file in the **config** subfolder. If such exists, the plugins configuration from this files are loaded. In other words, in order to force loading custom plugins configuration file upon startup by default, save it as **default.cfg** in the **config** subdirectory.
+When the **cc_view** application is started without any additional parameters, it looks for **default.cfg** file in the following locations (in the listed order):
+- Application Persistent Storage Directory 
+(retrieved using [QStandardPaths::AppDataLocation](http://doc.qt.io/qt-5/qstandardpaths.html#StandardLocation-enum))
+    - Windows: `C:\Users\<user_name>\AppData\Roaming\cc_view`
+    - Linux: `/home/<user_name>/.local/share/cc_view`
+- **etc/CommsChampion/** subfolder of the installation path.
+If such file exists, the plugins configuration from this files are loaded. In other words, in order to force loading custom plugins configuration file upon startup by default, save it as **default.cfg** in the one of the listed locations.
 
 ## Visualising Protocols
 As was mentioned earlier, both "socket" and "protocol" plugins must be selected for the **cc_view** tool to work properly. However, quite often there is only a need to visualise the message out of the available raw data. In this case, no connection to the real device is needed. The [CommsChampion Tools](https://github.com/arobenko/comms_champion#commschampion-tools) provide two dummy sockets. One is "NULL Socket", which drops all the sent messages and does not produce any input. Another one is "Echo Socket", which immediately reports sent data as received one. It can be useful when developing new communication protocol and making sure both "read" and "write" functionalities of the messages are properly implemented.
