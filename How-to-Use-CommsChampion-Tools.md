@@ -1,10 +1,10 @@
 # PLUGINS
-The [CommsChampion Tools](https://github.com/arobenko/comms_champion#commschampion-tools) are there to provide consistent environment for binary protocols visualisation, traffic monitor and analysis. They are all plugin based. Plugins are used to select I/O socket, protocol definition itself as well as zero or more data filters in between.
+The [CommsChampion Tools](https://github.com/arobenko/comms_champion#commschampion-tools) are there to provide consistent environment for binary protocols visualization, traffic monitor and analysis. They are all plugin based. Plugins are used to select I/O socket, protocol definition itself as well as zero or more data filters in between.
 
 ![image: plugins](https://github.com/arobenko/archive/raw/master/comms_champion/wiki/plugins.png)
 
 The "socket" and "protocol" plugins are "must have" ones, without them the tools won't be able to operate properly. The "filters", on the other hand, are optional. They need to be used when there are any additional transport layers between
-the raw data received by the I/O socket and the data delivered to the analysed communication protocol for processing. Good example would be analysing custom protocol, when messages are delivered using [MQTT-SN](http://mqtt.org/2013/12/mqtt-for-sensor-networks-mqtt-sn) transport protocol over **UDP/IP** socket. The plugins configuration would look like this:
+the raw data received by the I/O socket and the data delivered to the analyzed communication protocol for processing. Good example would be analyzing custom protocol, when messages are delivered using [MQTT-SN](http://mqtt.org/2013/12/mqtt-for-sensor-networks-mqtt-sn) transport protocol over **UDP/IP** socket. The plugins configuration would look like this:
 
 ![image: mqttsn plugins](https://github.com/arobenko/archive/raw/master/comms_champion/wiki/mqttsn.png)
 
@@ -29,7 +29,9 @@ Once selected, it becomes possible to configure the plugin if needed.
 
 ![image: selected plugins](https://github.com/arobenko/archive/raw/master/comms_champion/wiki/plugins_config.png)
 
-The save/load of the plugins with their configuration is also available. It is recommended to save the new configurations into **etc/CommsChampion** subfolder of the **CommsChampion** installation path.
+The save/load of the plugins with their configuration is also available. Please read the
+[Starting CC_VIEW Application](#starting-cc_view-application) section below for information
+on the directories where default configuration is expected to be.
 
 ![image: selected plugins](https://github.com/arobenko/archive/raw/master/comms_champion/wiki/plugins_save_load.png)
 
@@ -55,7 +57,7 @@ The bottom right area allows selection of the wrapping "transport" information t
 
 ![image: transport info](https://github.com/arobenko/archive/raw/master/comms_champion/wiki/message_transport.png)
 
-or raw bytes of the serialised message:
+or raw bytes of the serialized message:
 
 ![image: raw byes](https://github.com/arobenko/archive/raw/master/comms_champion/wiki/message_raw.png)
 
@@ -93,13 +95,14 @@ The **bin** subdirectory contains installed scripts **cc_view.sh** for Linux and
 When the **cc_view** application is started without any additional parameters, it looks for **default.cfg** file in the following locations (in the listed order):
 - Application Persistent Storage Directory 
 (retrieved using [QStandardPaths::AppDataLocation](http://doc.qt.io/qt-5/qstandardpaths.html#StandardLocation-enum))
-    - Windows: `C:\Users\<user_name>\AppData\Roaming\cc_view`
-    - Linux: `/home/<user_name>/.local/share/cc_view`
-- **etc/CommsChampion/** subfolder of the installation path.
-If such file exists, the plugins configuration from this files are loaded. In other words, in order to force loading custom plugins configuration file upon startup by default, save it as **default.cfg** in the one of the listed locations.
+    - Windows: `C:\Users\<user_name>\AppData\Roaming\CommsChampion`
+    - Linux: `/home/<user_name>/.local/share/CommsChampion` (depends on setting of **XDG_DATA_HOME** environment variable - see [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html))
+- **share/CommsChampion/** subfolder of the installation path.
 
-## Visualising Protocols
-As was mentioned earlier, both "socket" and "protocol" plugins must be selected for the **cc_view** tool to work properly. However, quite often there is only a need to visualise the message out of the available raw data. In this case, no connection to the real device is needed. The [CommsChampion Tools](https://github.com/arobenko/comms_champion#commschampion-tools) provide two dummy sockets. One is "NULL Socket", which drops all the sent messages and does not produce any input. Another one is "Echo Socket", which immediately reports sent data as received one. It can be useful when developing new communication protocol and making sure both "read" and "write" functionalities of the messages are properly implemented.
+If **default.cfg** file exists, the plugins configuration from this file is loaded. In other words, in order to force loading custom plugins configuration file upon startup by default, save it as **default.cfg** in the one of the listed locations.
+
+## Visualizing Protocols
+As was mentioned earlier, both "socket" and "protocol" plugins must be selected for the **cc_view** tool to work properly. However, quite often there is only a need to visualize the message out of the available raw data. In this case, no connection to the real device is needed. The [CommsChampion Tools](https://github.com/arobenko/comms_champion#commschampion-tools) provide two dummy sockets. One is "NULL Socket", which drops all the sent messages and does not produce any input. Another one is "Echo Socket", which immediately reports sent data as received one. It can be useful when developing new communication protocol and making sure both "read" and "write" functionalities of the messages are properly implemented.
 
 # CC_DUMP
 The [CommsChampion Tools](https://github.com/arobenko/comms_champion#commschampion-tools) provide another application, called **cc_dump**. It can be used to send the messages out of configuration files created by **cc_view** and record all the incoming messages into a file, which can be opened later with **cc_view** for visual analysis.
