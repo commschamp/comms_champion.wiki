@@ -61,7 +61,7 @@ or raw bytes of the serialized message:
 
 ![image: raw byes](https://github.com/arobenko/archive/raw/master/comms_champion/wiki/message_raw.png)
 
-The top left area allows to configure multiple sends of the same message. The "Initial delay" specifies the delay from the first sent of the previous message in the "send" list.
+The top right area allows to configure multiple sends of the same message. The "Initial delay" specifies the delay from the first time the previous message in the "send" list was sent.
 
 ![image: repeat config](https://github.com/arobenko/archive/raw/master/comms_champion/wiki/message_edit_repeat.png)
 
