@@ -22,7 +22,7 @@ If the **CommsChampionConfig.cmake** configuration file has been successfully fo
 - **CC_PLUGIN_DIR** - Expected directory containing plugins searched by the [CommsChampion Tools](https://github.com/arobenko/comms_champion#commschampion-tools). New plugins can be installed here.
 - **CC_CMAKE_DIR** - Directory containing various CMake scripts installed by [comms_champion](https://github.com/arobenko/comms_champion) project.
 
-Since version v1.0 it is possible to use the following cmake **targets**:
+Since version **v1.0** it is possible to use the following cmake **targets**:
 - **cc::comms** - Target for headers only 
 [COMMS library](https://github.com/arobenko/comms_champion#comms-library). 
 Linking to this target will set the include paths as well as force some
@@ -97,36 +97,26 @@ in the build process just like described earlier in this page.
 For example:
 ```
 set (cc_tag "master")
+set (cc_git_repo "https://github.com/arobenko/comms_champion.git")
 set (cc_main_dir "${CMAKE_BINARY_DIR}/comms_champion")
 set (cc_src_dir "${cc_main_dir}/src")
 set (cc_bin_dir "${cc_main_dir}/build")
 set (cc_install_dir "${cc_main_dir}/build/install")
 
 find_package (Git REQUIRED)
-if (EXISTS "${cc_src_dir}/.git")
-    execute_process (
-        COMMAND ${GIT_EXECUTABLE} fetch --depth 1
-        WORKING_DIRECTORY ${cc_src_dir}
-    )
-
-    execute_process (
-        COMMAND ${GIT_EXECUTABLE} checkout ${cc_tag}
-        WORKING_DIRECTORY ${cc_src_dir}
-    )
-else ()
+if (NOT EXISTS "${cc_src_dir}/cmake/DefineExternalProjectTargets.cmake")
     execute_process (
         COMMAND ${CMAKE_COMMAND} -E remove_directory "${cc_src_dir}"
     )
 
     execute_process (
         COMMAND 
-            ${GIT_EXECUTABLE} clone -b ${cc_tag} --depth 1 https://github.com/arobenko/comms_champion.git
-                ${cc_src_dir}
+            ${GIT_EXECUTABLE} clone --depth 1 ${cc_git_repo} ${cc_src_dir}
         RESULT_VARIABLE git_result
     )
 
     if (NOT "${git_result}" STREQUAL "0")
-        message (WARNING "git clone/checkout failed")
+        message (FATAL_ERROR "git clone/checkout failed")
     endif ()
 endif ()
 
@@ -136,6 +126,9 @@ include (${cc_src_dir}/cmake/DefineExternalProjectTargets.cmake)
 ExternalProject_Add(
     "${CC_EXTERNAL_TGT}"
     PREFIX "${cc_main_dir}"
+    STAMP_DIR "${cc_bin_dir}"
+    GIT_REPOSITORY ${cc_git_repo}
+    GIT_TAG ${cc_tag}
     SOURCE_DIR "${cc_src_dir}"
     BINARY_DIR "${cc_bin_dir}"
     INSTALL_DIR "${cc_install_dir}"
@@ -151,3 +144,5 @@ Please open the definition of
 [cmake/DefineExternalProjectTargets.cmake](https://github.com/arobenko/comms_champion/blob/master/cmake/DefineExternalProjectTargets.cmake) and review the available control variables
 listed at the beginning of the file.
 
+From now on it is possible to use **cc::comms** and **cc::comms_champion** targets
+described earlier.
