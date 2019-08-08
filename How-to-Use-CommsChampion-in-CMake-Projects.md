@@ -1,51 +1,39 @@
 # Using Externally Compiled CommsChampion Project
-The [comms_champion](https://github.com/arobenko/comms_champion) project creates and installs **CommsChampionConfig.cmake** configuration file. In order to be able to use it please perform the following steps:
+The [comms_champion](https://github.com/arobenko/comms_champion) project creates and installs
+**LibCommsConfig.cmake** (since **v2.0.1**) and **CommsChampionConfig.cmake** cmake configuration files. 
+
+In order to be able to use them please perform the following steps:
 
 - Update the **CMAKE_PREFIX_PATH** variable to include path to the installation directory of the **CommsChampion** build.
 ```
 list(APPEND CMAKE_PREFIX_PATH "/path/to/comms_champion/install/dir")
 ```
-
-- Find the **CommsChampion** package.
+- Find full the **CommsChampion** package (including [COMMS library](https://github.com/arobenko/comms_champion#comms-library)).
 ```
 find_package(CommsChampion NO_MODULE)
 ```
+- Or find [COMMS library](https://github.com/arobenko/comms_champion#comms-library) only
+```
+find_package(LibComms NO_MODULE)
+```
 
-If the **CommsChampionConfig.cmake** configuration file has been successfully found, the following variables will be set:
-
-- **CC_COMMS_FOUND** - If TRUE, the **COMMS** headers only library has been successfully found.
-- **CC_COMMS_CHAMPION_FOUND** - If TRUE, the library to develop plugins for [CommsChampion Tools](https://github.com/arobenko/comms_champion#commschampion-tools) has been found.
-- **CC_INCLUDE_DIRS** - Common include directories, pass this value to **include_directories()** call.
-- **CC_PLUGIN_LIBRARIES** - Path to the library used for plugin development.
-- **CC_PLUGIN_LIBRARY_DIRS** - Path where to look for plugin library, pass this value to **link_directories()** call.
-- **CC_ROOT_DIR** - The installation directory of the [comms_champion](https://github.com/arobenko/comms_champion) project.
-- **CC_PLUGIN_DIR** - Expected directory containing plugins searched by the [CommsChampion Tools](https://github.com/arobenko/comms_champion#commschampion-tools). New plugins can be installed here.
-- **CC_CMAKE_DIR** - Directory containing various CMake scripts installed by [comms_champion](https://github.com/arobenko/comms_champion) project.
-
-Since version **v1.0** it is possible to use the following cmake **targets**:
-- **cc::comms** - Target for headers only 
-[COMMS library](https://github.com/arobenko/comms_champion#comms-library). 
-Linking to this target will set the include paths as well as force some
+If [COMMS library](https://github.com/arobenko/comms_champion#comms-library) has
+been found, proper **cc::comms** cmake target is defined, 
+linking to which will set the include paths as well as force some
 compilation options (such as disabling some warnings on Windows system).
-- **cc::comms_champion** - Target for **comms_champion** library used to 
-develop plugins. Linking to this target will set the include paths as well as
-force linkage to some required Qt5 libraries.
 
+In addition to the **cc::comms** target definition, the following variables are
+also defined:
 
-## Example 1: Using only COMMS Library
+- **CC_COMMS_FOUND** - If TRUE, the headers only 
+[COMMS library](https://github.com/arobenko/comms_champion#comms-library)
+has been successfully found.
+- **CC_COMMS_INCLUDE_DIRS** - Include directories, pass this value to **include_directories()** call.
+
+## Example 1: Using only COMMS Library as a target
 ```
 list(APPEND CMAKE_PREFIX_PATH "/path/to/comms_champion/install/dir")
-find_package(CommsChampion NO_MODULE)
-if (NOT CC_COMMS_FOUND)
-    message(FATAL_ERROR "COMMS Library hasn't been found!")
-endif ()
-include_directories(${CC_INCLUDE_DIRS})
-```
-
-## Example 2: Using only COMMS Library, but as target
-```
-list(APPEND CMAKE_PREFIX_PATH "/path/to/comms_champion/install/dir")
-find_package(CommsChampion NO_MODULE)
+find_package(LibComms NO_MODULE)
 if (NOT TARGET cc::comms)
     message(FATAL_ERROR "COMMS Library hasn't been found!")
 endif ()
@@ -54,7 +42,47 @@ add_executable(my_app src1.cpp src2.cpp)
 target_link_libraries(my_app cc::comms)
 ```
 
-## Example 3: Developing CommsChampion Plugin
+## Example 2: Using only COMMS Library without a target
+```
+list(APPEND CMAKE_PREFIX_PATH "/path/to/comms_champion/install/dir")
+find_package(LibComms NO_MODULE)
+if (NOT CC_COMMS_FOUND)
+    message(FATAL_ERROR "COMMS Library hasn't been found!")
+endif ()
+include_directories(${CC_INCLUDE_DIRS})
+```
+
+If [CommsChampion Tools](https://github.com/arobenko/comms_champion#commschampion-tools) 
+library has been successfully found, proper **cc::comms_champion** target 
+is defined, which can be used to develop plugins. 
+Linking to this target will set the include paths as well as
+force linkage to some required Qt5 libraries.
+
+In addition to the **cc::comms** target definition, the following variables are
+also defined:
+
+- **CC_COMMS_CHAMPION_FOUND** - If TRUE, the library to develop plugins for [CommsChampion Tools](https://github.com/arobenko/comms_champion#commschampion-tools) has been found.
+- **CC_INCLUDE_DIRS** - Common include directories, pass this value to **include_directories()** call.
+- **CC_PLUGIN_LIBRARIES** - Path to the library used for plugin development.
+- **CC_PLUGIN_LIBRARY_DIRS** - Path where to look for plugin library, pass this value to **link_directories()** call.
+- **CC_ROOT_DIR** - The installation directory of the [comms_champion](https://github.com/arobenko/comms_champion) project.
+- **CC_PLUGIN_DIR** - Expected directory containing plugins searched by the [CommsChampion Tools](https://github.com/arobenko/comms_champion#commschampion-tools). New plugins can be installed here.
+- **CC_CMAKE_DIR** - Directory containing various CMake scripts installed by [comms_champion](https://github.com/arobenko/comms_champion) project.
+
+## Example 3: Developing CommsChampion Plugin with cc::comms_champion target
+```
+list(APPEND CMAKE_PREFIX_PATH "/path/to/comms_champion/install/dir")
+find_package(CommsChampion NO_MODULE)
+if (NOT TARGET cc::comms_champion)
+    message(WARNING "CommsChampion plugins library hasn't been found, can't compile plugin!")
+    return()
+endif ()
+
+add_library(my_plugin ...)
+target_link_libraries(my_plugin cc::comms_champion)
+```
+
+## Example 4: Developing CommsChampion Plugin without cc::comms_champion target
 ```
 list(APPEND CMAKE_PREFIX_PATH "/path/to/comms_champion/install/dir")
 find_package(CommsChampion NO_MODULE)
@@ -69,18 +97,24 @@ link_directories(${CC_PLUGIN_LIBRARY_DIRS})
 add_library(my_plugin ...)
 target_link_libraries(my_plugin ${CC_PLUGIN_LIBRARIES})
 ```
-
-## Example 4: Developing CommsChampion Plugin, but using cc::comms_champion target
+**NOTE**, that `find_package(CommsChampion NO_MODULE)` functionality already
+includes `find_package(LibComms NO_MODULE)` one. There is no need to
+look for the [COMMS library](https://github.com/arobenko/comms_champion#comms-library)
+separately
 ```
 list(APPEND CMAKE_PREFIX_PATH "/path/to/comms_champion/install/dir")
 find_package(CommsChampion NO_MODULE)
+if (NOT TARGET cc::comms)
+    message(WARNING "COMMS library hasn't been found)
+    return ()
+    
+endif ()
+
 if (NOT TARGET cc::comms_champion)
     message(WARNING "CommsChampion plugins library hasn't been found, can't compile plugin!")
     return()
 endif ()
 
-add_library(my_plugin ...)
-target_link_libraries(my_plugin cc::comms_champion)
 ```
 
 # Checkout CommsChampion During Build Process
