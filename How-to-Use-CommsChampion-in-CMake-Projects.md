@@ -58,7 +58,7 @@ is defined, which can be used to develop plugins.
 Linking to this target will set the include paths as well as
 force linkage to some required Qt5 libraries.
 
-In addition to the **cc::comms** target definition, the following variables are
+In addition to the **cc::comms_champion** target definition, the following variables are
 also defined:
 
 - **CC_COMMS_CHAMPION_FOUND** - If TRUE, the library to develop plugins for [CommsChampion Tools](https://github.com/arobenko/comms_champion#commschampion-tools) has been found.
