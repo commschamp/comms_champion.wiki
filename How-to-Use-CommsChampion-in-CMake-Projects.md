@@ -1,1 +1,1 @@
-This wiki page got obsolete and was removed, please read the [doc/CMake.md](https://github.com/arobenko/comms_champion/blob/master/doc/CMake.md) documentation page provided by the repository itself.
+This wiki page got obsolete and was removed, please read the [doc/CMake.md](https://github.com/commschamp/comms_champion/blob/master/doc/CMake.md) documentation page provided by the repository itself.
