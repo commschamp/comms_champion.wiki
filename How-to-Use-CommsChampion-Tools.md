@@ -1,7 +1,7 @@
 # PLUGINS
 The [CommsChampion Tools](https://github.com/arobenko/comms_champion#commschampion-tools) are there to provide consistent environment for binary protocols visualization, traffic monitor and analysis. They are all plugin based. Plugins are used to select I/O socket, protocol definition itself as well as zero or more data filters in between.
 
-![image: plugins](https://github.com/arobenko/archive/raw/master/comms_champion/wiki/plugins.png)
+![image: plugins](image/plugins.png)
 
 The "socket" and "protocol" plugins are "must have" ones, without them the tools won't be able to operate properly. The "filters", on the other hand, are optional. They need to be used when there are any additional transport layers between
 the raw data received by the I/O socket and the data delivered to the analyzed communication protocol for processing. Good example would be analyzing custom protocol, when messages are delivered using [MQTT-SN](http://mqtt.org/2013/12/mqtt-for-sensor-networks-mqtt-sn) transport protocol over **UDP/IP** socket. The plugins configuration would look like this:
